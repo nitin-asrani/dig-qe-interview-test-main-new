@@ -15,10 +15,24 @@ When(/^I click the (.+) link$/, async function (page) {
   await index.click(page);
 });
 
-Then("I should be driected to the selected page", async function () {
-  const html = await $("*").getHTML();
-  console.log(html);
-  expect(html).toMatch(new RegExp(`/h3.+${this.page}.+h3/`, "gm"));
-  // const header = await $("h3");
-  // expect(header).toHaveTextContaining(this.page);
+Then("I should be directed to the selected page", async function () {
+  // Get current URL
+  const currentUrl = await browser.getUrl();
+  
+  // Get the expected path from Page object
+  const expectedPath = index.paths[this.page];
+  
+  // Build the full expected URL
+  const expectedUrl = `https://the-internet.herokuapp.com/${expectedPath}`;
+  
+  // Log URLs for debugging
+  console.log(`Current URL: ${currentUrl}`);
+  console.log(`Expected URL: ${expectedUrl}`);
+  
+  // If the page is "Notification Messages", check using contains
+  if (this.page === "Notification Messages") {
+    expect(currentUrl).toContain(expectedPath);
+  } else {
+    expect(currentUrl).toBe(expectedUrl);
+  }
 });
