@@ -8,10 +8,9 @@ export default class Page {
   get paths() {
     return {
       "Basic Auth": "basic_auth",
-      Checkboxes: "checkboxes",
-      Dropdown: "dropdown",
-      inputs: "inputs",
-
+      "Checkboxes": "checkboxes",
+      "Dropdown": "dropdown",
+      "Inputs": "inputs",
       "A/B Testing": "abtest",
       "Add/Remove Elements": "add_remove_elements/",
       "Broken Images": "broken_images",
@@ -30,10 +29,10 @@ export default class Page {
       "Floating Menu": "floating_menu",
       "Forgot Password": "forgot_password",
       "Form Authentication": "login",
-      Frames: "frames",
-      Geolocation: "geolocation",
+      "Frames": "frames",
+      "Geolocation": "geolocation",
       "Horizontal Slider": "horizontal_slider",
-      Hovers: "hovers",
+      "Hovers": "hovers",
       "Infinite Scroll": "infinite_scroll",
       "JQuery UI Menus": "jqueryui/menu",
       "JavaScript Alerts": "javascript_alerts",
@@ -50,7 +49,7 @@ export default class Page {
       "Slow Resources": "slow",
       "Sortable Data Tables": "tables",
       "Status Codes": "status_codes",
-      Typos: "typos",
+      "Typos": "typos",
       "WYSIWYG Editor": "tinymce",
     };
   }

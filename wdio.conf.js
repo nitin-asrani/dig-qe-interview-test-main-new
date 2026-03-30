@@ -48,16 +48,54 @@ export const config = {
   // https://saucelabs.com/platform/platform-configurator
   //
   capabilities: [
+    
     process.argv.includes("--headless")
       ? {
-          browserName: "chrome", // or 'chromium'
+          "wdio:restart": false,
+          browserName: "chrome",
           "goog:chromeOptions": {
-            args: ["headless", "disable-gpu"],
-          },
+            args: [
+              "--headless",
+              "--disable-gpu",
+              "--disable-notifications",
+              "--disable-infobars",
+              "--disable-sync",
+              "--incognito",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-features=PasswordLeakDetection,PasswordManagerOnboarding,AutofillServerCommunication",
+              "--disable-password-manager-reauthentication",
+              "--disable-save-password-bubble"
+            ],
+            prefs: {
+              "credentials_enable_service": false,
+              "profile.password_manager_enabled": false,
+              "profile.password_manager_leak_detection": false
+            }
+          }
         }
       : {
+          "wdio:restart": false,
           browserName: "chrome",
-        },
+          "goog:chromeOptions": {
+            args: [
+              "--disable-notifications",
+              "--disable-infobars",
+              "--disable-sync",
+              "--incognito",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-features=PasswordLeakDetection,PasswordManagerOnboarding,AutofillServerCommunication",
+              "--disable-password-manager-reauthentication",
+              "--disable-save-password-bubble"
+            ],
+            prefs: {
+              "credentials_enable_service": false,
+              "profile.password_manager_enabled": false,
+              "profile.password_manager_leak_detection": false
+            }
+          }
+        }
   ],
 
   //
@@ -67,7 +105,7 @@ export const config = {
   // Define all options that are relevant for the WebdriverIO instance here
   //
   // Level of logging verbosity: trace | debug | info | warn | error | silent
-  logLevel: "silent",
+  logLevel: "info",
   //
   // Set specific log levels per logger
   // loggers:
@@ -130,7 +168,13 @@ export const config = {
   // Test reporter for stdout.
   // The only one supported by default is 'dot'
   // see also: https://webdriver.io/docs/dot-reporter
-  reporters: ["spec"],
+  reporters: ["spec",
+    ["allure", {
+      outputDir: "allure-results",
+      disableWebdriverStepsReporting: false,
+      disableWebdriverScreenshotsReporting: false,
+    }]
+  ],
 
   // If you are using Cucumber you need to specify the location of your step definitions.
   cucumberOpts: {
@@ -260,6 +304,11 @@ export const config = {
    */
   // afterStep: function (step, scenario, result, context) {
   // },
+  afterStep: async function (step, scenario, { error, passed }) {
+    if (error) {
+      await browser.takeScreenshot();
+    }
+  },
   /**
    *
    * Runs after a Cucumber Scenario.
